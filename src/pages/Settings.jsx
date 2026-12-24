@@ -91,13 +91,13 @@ function Admins() {
       <div className="mt-4 divide-y divide-theme-border rounded-xl border border-theme-border">
         {admins.map((a) => (
           <div key={a.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-            <div className="flex-1"><b className="block">{a.name}</b><span className="text-sm text-theme-ink-muted">{a.email}</span></div>
-            <Select value={a.role} className="w-40" onChange={(v) => { setSettings("admins", admins.map((x) => (x.id === a.id ? { ...x, role: v } : x))); toast("Role updated"); }} options={["Super Admin", "Moderator", "Content"]} />
+            <div className="min-w-[180px] flex-1"><b className="block">{a.name}</b><span className="break-all text-sm text-theme-ink-muted">{a.email}</span></div>
+            <Select value={a.role} className="w-full sm:w-40" onChange={(v) => { setSettings("admins", admins.map((x) => (x.id === a.id ? { ...x, role: v } : x))); toast("Role updated"); }} options={["Super Admin", "Moderator", "Content"]} />
             <Button tone="danger-outline" size="sm" icon={Trash2} disabled={a.role === "Super Admin" && admins.filter((x) => x.role === "Super Admin").length === 1} onClick={() => { setSettings("admins", admins.filter((x) => x.id !== a.id)); toast("Admin removed", "info"); }}>Remove</Button>
           </div>
         ))}
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_160px_auto]">
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_160px_auto]">
         <input className="input" placeholder="Name" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
         <input className="input" placeholder="Email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
         <Select value={form.role} onChange={(v) => setForm((f) => ({ ...f, role: v }))} options={["Super Admin", "Moderator", "Content"]} />

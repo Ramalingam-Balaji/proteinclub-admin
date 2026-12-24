@@ -74,15 +74,15 @@ export default function Events() {
           const d = new Date(e.startsAt);
           const host = lookups.expert[e.hostId];
           return (
-            <Card key={e.id} className="flex gap-4 p-5">
-              <div className="flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl bg-theme-accent-soft text-theme-accent">
+            <Card key={e.id} className="flex gap-3 p-4 sm:gap-4 sm:p-5">
+              <div className="flex h-14 w-12 shrink-0 sm:h-16 sm:w-14 flex-col items-center justify-center rounded-xl bg-theme-accent-soft text-theme-accent">
                 <span className="text-xl font-extrabold leading-none">{d.getDate()}</span>
                 <span className="text-[11px] font-bold uppercase">{d.toLocaleString("en-IN", { month: "short" })}</span>
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-extrabold">{e.title}</div>
+                  <div className="min-w-0">
+                    <div className="break-words font-extrabold">{e.title}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-theme-ink-muted">
                       <span className="flex items-center gap-1"><CalendarDays size={12} />{fmtDate(e.startsAt, true)} ({timeAgo(e.startsAt)})</span>
                       <span className="flex items-center gap-1">{e.mode === "online" ? <Video size={12} /> : <MapPin size={12} />}{e.mode === "online" ? "Online" : e.location}</span>
@@ -107,7 +107,7 @@ export default function Events() {
                   <ProgressBar value={e.registered} max={e.capacity} className="flex-1" />
                   <span className="whitespace-nowrap text-xs font-bold">{fmtNum(e.registered)} / {fmtNum(e.capacity)}</span>
                 </div>
-                {e.mode === "online" && <a href={e.location} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-theme-primary hover:underline"><Link2 size={12} />{e.location}</a>}
+                {e.mode === "online" && <a href={e.location} target="_blank" rel="noreferrer" className="mt-2 inline-flex max-w-full items-center gap-1 text-xs font-bold text-theme-primary hover:underline"><Link2 size={12} className="shrink-0" /><span className="truncate">{e.location}</span></a>}
               </div>
             </Card>
           );

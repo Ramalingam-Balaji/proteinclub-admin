@@ -76,8 +76,8 @@ export default function Groups() {
       <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[["all", "All", data.groups.length], ["active", "Active"], ["pending", "Pending", data.groups.filter((g) => g.status === "pending").length], ["hidden", "Hidden"]]} />
       <Card>
         <div className="flex flex-wrap gap-3 p-4">
-          <SearchInput value={q} onChange={setQ} placeholder="Search groups" className="min-w-[220px] flex-1" />
-          <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-60" />
+          <SearchInput value={q} onChange={setQ} placeholder="Search groups" className="w-full sm:w-auto sm:min-w-[220px] sm:flex-1" />
+          <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-full sm:w-60" />
         </div>
         <DataTable columns={columns} rows={rows} empty="No groups yet." />
       </Card>

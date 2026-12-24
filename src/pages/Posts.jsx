@@ -15,9 +15,9 @@ function PostCard({ post, onDelete }) {
     <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
         <UserCell user={author} sub={`${lookups.community[post.communityId]?.name || "Deleted community"} · ${timeAgo(post.createdAt)}`} />
-        <div className="flex items-center gap-2"><Badge tone="gray"><Icon size={12} />{post.type}</Badge><StatusBadge status={post.status} /></div>
+        <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2"><Badge tone="gray"><Icon size={12} />{post.type}</Badge><StatusBadge status={post.status} /></div>
       </div>
-      <p className="mt-3 text-[15px] text-theme-ink">{post.text}</p>
+      <p className="mt-3 break-words text-[15px] text-theme-ink">{post.text}</p>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex gap-4 text-sm text-theme-ink-muted">
           <span className="flex items-center gap-1"><Heart size={14} />{post.likes}</span>
@@ -88,8 +88,8 @@ export default function Posts() {
       ) : (
         <>
           <div className="mb-4 flex flex-wrap gap-3">
-            <SearchInput value={q} onChange={setQ} placeholder="Search post text" className="min-w-[220px] flex-1" />
-            <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-60" />
+            <SearchInput value={q} onChange={setQ} placeholder="Search post text" className="w-full sm:w-auto sm:min-w-[220px] sm:flex-1" />
+            <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-full sm:w-60" />
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             {posts.map((p) => <PostCard key={p.id} post={p} onDelete={setDeleting} />)}

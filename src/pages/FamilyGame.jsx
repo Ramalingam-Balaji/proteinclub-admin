@@ -78,8 +78,8 @@ function Orders() {
   return (
     <Card>
       <div className="flex flex-wrap gap-3 p-4">
-        <SearchInput value={q} onChange={setQ} placeholder="Search order, customer, phone, city or tracking" className="min-w-[240px] flex-1" />
-        <Select value={status} onChange={setStatus} options={[["all", "All statuses"], ["to_ship", "To ship (confirmed + packed)"], ...ORDER_STATES.map((s) => [s, STATUS_LABEL[s]])]} className="w-60" />
+        <SearchInput value={q} onChange={setQ} placeholder="Search order, customer, phone, city or tracking" className="w-full sm:w-auto sm:min-w-[240px] sm:flex-1" />
+        <Select value={status} onChange={setStatus} options={[["all", "All statuses"], ["to_ship", "To ship (confirmed + packed)"], ...ORDER_STATES.map((s) => [s, STATUS_LABEL[s]])]} className="w-full sm:w-60" />
         <Button tone="outline" icon={Download} onClick={exportCsv}>Export</Button>
       </div>
       <DataTable columns={columns} rows={rows} empty="No orders." onRowClick={(o) => setOpenId(o.id)} />
@@ -116,7 +116,7 @@ function Kits() {
     <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3 p-4">
-          <Select value={status} onChange={setStatus} options={[["all", "All codes"], ["unused", "Unused"], ["assigned", "Assigned to an order"], ["activated", "Activated"]]} className="w-56" />
+          <Select value={status} onChange={setStatus} options={[["all", "All codes"], ["unused", "Unused"], ["assigned", "Assigned to an order"], ["activated", "Activated"]]} className="w-full sm:w-56" />
           <Button tone="outline" icon={Download} onClick={() => downloadCsv("kit-qr-codes.csv", rows.map((k) => ({ qr_code: k.qrCode, batch: k.batch, status: k.status })))}>Export for printing</Button>
         </div>
         <DataTable columns={columns} rows={rows} empty="No QR codes." />
@@ -179,7 +179,7 @@ export default function FamilyGame() {
   return (
     <>
       <PageHeader title="Family Game" highlight="& Kits" sub="Families playing the 21-day game, kit orders, QR codes and the kit offer." />
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard icon={Users} value={data.families.filter((f) => f.status === "active").length} label="Families playing" tone="green" />
         <StatCard icon={Gamepad2} value={data.families.filter((f) => f.status === "completed").length} label="Family Champions (day 21)" tone="orange" />
         <StatCard icon={Package} value={toShip} label="Orders to ship" tone="blue" onClick={() => setTab("orders")} />

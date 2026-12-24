@@ -261,7 +261,7 @@ export default function OrderHistory() {
     <>
       <PageHeader title="Order" highlight="History" sub="Every family kit order and reward redemption, with each status change." actions={<Button tone="outline" icon={Download} onClick={exportCsv} disabled={!rows.length}>Export CSV</Button>} />
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 xl:[&>*:last-child:nth-child(odd)]:col-span-1">
         <StatCard icon={ShoppingBag} value={fmtNum(stats.orders)} label="Orders in period" tone="teal" />
         <StatCard icon={IndianRupee} value={`₹${fmtNum(stats.revenue)}`} label={`Kit revenue · avg ₹${fmtNum(stats.avg)}`} tone="green" />
         <StatCard icon={RotateCcw} value={`₹${fmtNum(stats.refunded)}`} label="Refunded" tone="red" />
@@ -271,10 +271,10 @@ export default function OrderHistory() {
 
       <Card className="mb-4">
         <div className="flex flex-wrap items-end gap-3 p-4">
-          <SearchInput value={q} onChange={setQ} placeholder="Search order, customer, phone, city, tracking or code" className="min-w-[240px] flex-1" />
-          <Select value={kind} onChange={(v) => { setKind(v); setStatus("all"); }} options={[["all", "All types"], ["kit", "Family kit orders"], ["reward", "Reward redemptions"]]} className="w-52" />
-          <Select value={status} onChange={setStatus} options={statusOptions} className="w-48" />
-          <Select value={range} onChange={setRange} options={RANGES} className="w-44" />
+          <SearchInput value={q} onChange={setQ} placeholder="Search order, customer, phone, city, tracking or code" className="w-full sm:w-auto sm:min-w-[240px] sm:flex-1" />
+          <Select value={kind} onChange={(v) => { setKind(v); setStatus("all"); }} options={[["all", "All types"], ["kit", "Family kit orders"], ["reward", "Reward redemptions"]]} className="w-full sm:w-52" />
+          <Select value={status} onChange={setStatus} options={statusOptions} className="w-full sm:w-48" />
+          <Select value={range} onChange={setRange} options={RANGES} className="w-full sm:w-44" />
           {range === "custom" && (
             <>
               <Field label="From"><input type="date" className="input" value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} /></Field>

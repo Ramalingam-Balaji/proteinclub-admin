@@ -129,9 +129,9 @@ export default function Members() {
       <Tabs className="mb-4" value={tab} onChange={setTab} tabs={[["all", "All", data.members.length], ["active", "Active", count("active")], ["pending", "Pending", count("pending")], ["suspended", "Suspended", count("suspended")], ["blocked", "Blocked", count("blocked")]]} />
       <Card>
         <div className="flex flex-wrap gap-3 p-4">
-          <SearchInput value={q} onChange={setQ} placeholder="Search name, phone or city" className="min-w-[220px] flex-1" />
-          <Select value={role} onChange={setRole} options={[["all", "All roles"], ["member", "Members"], ["leader", "Leaders"]]} className="w-40" />
-          <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-60" />
+          <SearchInput value={q} onChange={setQ} placeholder="Search name, phone or city" className="w-full sm:w-auto sm:min-w-[220px] sm:flex-1" />
+          <Select value={role} onChange={setRole} options={[["all", "All roles"], ["member", "Members"], ["leader", "Leaders"]]} className="w-full sm:w-40" />
+          <Select value={community} onChange={setCommunity} options={[["all", "All communities"], ...data.communities.map((c) => [c.id, c.name])]} className="w-full sm:w-60" />
         </div>
         <DataTable columns={columns} rows={rows} onRowClick={setViewing} empty="No members match." />
       </Card>

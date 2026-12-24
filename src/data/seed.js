@@ -118,7 +118,7 @@ export const families = [
 // (proteinclub/src/services/kitOrderService.js). Refunds live in payment.status.
 export const ORDER_STEPS = ["placed", "confirmed", "packed", "shipped", "out_for_delivery", "delivered"];
 export const ORDER_STATES = ["payment_pending", "confirmed", "packed", "shipped", "out_for_delivery", "delivered", "cancelled"];
-export const PAYMENT_METHODS = { upi: "UPI", card: "Card", netbanking: "Net banking", wallet: "Wallet", cod: "Cash on delivery" };
+export const PAYMENT_METHODS = { razorpay: "Online (Razorpay)", upi: "UPI", card: "Card", netbanking: "Net banking", wallet: "Wallet", cod: "Cash on delivery" };
 
 const flow = ["confirmed", "packed", "shipped", "out_for_delivery", "delivered"];
 const ko = ({ n, userId, qty = 1, status, method, payStatus, placedAgo, address, contact, trackingNo = "", cancelledFrom }) => {
@@ -153,12 +153,12 @@ const ko = ({ n, userId, qty = 1, status, method, payStatus, placedAgo, address,
 const addr = (fullName, phone, line1, line2, city, state, pincode, landmark = "", type = "home") => ({ fullName, phone, line1, line2, landmark, city, state, pincode, type });
 export const kitOrders = [
   ko({ n: 20418, userId: "u1", status: "shipped", method: "upi", payStatus: "paid", placedAgo: 2 * DAY, trackingNo: "BD4471290", contact: { name: "Manoj Kumar", phone: "9876543210", email: "manoj@example.com" }, address: addr("Manoj Kumar", "9876543210", "Flat 302, Sai Residency", "MVP Colony, Sector 4", "Visakhapatnam", "Andhra Pradesh", "530017", "Near MVP Rythu Bazar") }),
-  ko({ n: 20422, userId: "u9", status: "confirmed", method: "card", payStatus: "paid", placedAgo: 6 * HOUR, contact: { name: "Karthik S", phone: "9550089012", email: "karthik@example.com" }, address: addr("Karthik S", "9550089012", "12, 3rd Avenue", "Anna Nagar", "Chennai", "Tamil Nadu", "600040") }),
+  ko({ n: 20422, userId: "u9", status: "confirmed", method: "razorpay", payStatus: "paid", placedAgo: 6 * HOUR, contact: { name: "Karthik S", phone: "9550089012", email: "karthik@example.com" }, address: addr("Karthik S", "9550089012", "12, 3rd Avenue", "Anna Nagar", "Chennai", "Tamil Nadu", "600040") }),
   ko({ n: 20425, userId: "u11", qty: 2, status: "packed", method: "upi", payStatus: "paid", placedAgo: 20 * HOUR, contact: { name: "Neha Jain", phone: "9770001234", email: "neha@example.com" }, address: addr("Neha Jain", "9770001234", "45, Prithviraj Road", "C-Scheme", "Jaipur", "Rajasthan", "302001", "", "work") }),
   ko({ n: 20427, userId: "u8", status: "out_for_delivery", method: "cod", payStatus: "cod", placedAgo: 4 * DAY, trackingNo: "BD4471655", contact: { name: "Lakshmi Devi", phone: "9390078901", email: "" }, address: addr("Lakshmi Devi", "9390078901", "Door 8-12, Gandhi Street", "Gajuwaka", "Visakhapatnam", "Andhra Pradesh", "530026") }),
   ko({ n: 20401, userId: "u6", status: "delivered", method: "upi", payStatus: "paid", placedAgo: 18 * DAY, trackingNo: "BD4470012", contact: { name: "Priya Nair", phone: "9440056789", email: "priya@example.com" }, address: addr("Priya Nair", "9440056789", "Villa 6, Green Meadows", "Kadavanthra", "Kochi", "Kerala", "682020") }),
   ko({ n: 20398, userId: "u5", status: "delivered", method: "netbanking", payStatus: "paid", placedAgo: 24 * DAY, trackingNo: "BD4469931", contact: { name: "Suresh Reddy", phone: "9866045678", email: "suresh@example.com" }, address: addr("Suresh Reddy", "9866045678", "40-1-52, MG Road", "Benz Circle", "Vijayawada", "Andhra Pradesh", "520010") }),
-  ko({ n: 20430, userId: "u15", status: "payment_pending", method: "upi", payStatus: "pending", placedAgo: 15 * MIN, contact: { name: "Ravi Teja", phone: "9220034567", email: "" }, address: addr("Ravi Teja", "9220034567", "4/12, Main Road", "Brodipet", "Guntur", "Andhra Pradesh", "522002") }),
+  ko({ n: 20430, userId: "u15", status: "payment_pending", method: "razorpay", payStatus: "pending", placedAgo: 15 * MIN, contact: { name: "Ravi Teja", phone: "9220034567", email: "" }, address: addr("Ravi Teja", "9220034567", "4/12, Main Road", "Brodipet", "Guntur", "Andhra Pradesh", "522002") }),
   ko({ n: 20390, userId: "u12", status: "cancelled", cancelledFrom: "confirmed", method: "card", payStatus: "refunded", placedAgo: 30 * DAY, contact: { name: "Vikram Singh", phone: "9880012345", email: "vikram@example.com" }, address: addr("Vikram Singh", "9880012345", "B-22, Lajpat Nagar II", "Near Central Market", "New Delhi", "Delhi", "110024") }),
 ];
 

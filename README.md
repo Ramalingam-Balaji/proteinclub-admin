@@ -20,6 +20,7 @@ the real admin auth API before going live.
 | --- | --- |
 | Dashboard | KPIs, communities, member growth, quick actions, recent activity, moderation counts |
 | Communities | Create, edit, hide, delete; assign leaders; approve member suggestions |
+| Leader Requests | Review community leaders' changes (details, rules, posts, challenges, events, member removals and roles): see before/after, approve and publish, ask for changes, or reject with a note |
 | Groups | Smaller circles inside communities; approve, edit, delete |
 | Members | Search and filter; view profile; approve, suspend, block; make leader; adjust coins; export CSV |
 | Posts & Discussions | Approve pending posts, hide/restore/delete, handle reports (keep, remove, suspend, block) |
@@ -41,3 +42,13 @@ localStorage by `src/store/AdminStore.jsx`. To connect the backend, replace the
 `create`, `update`, `remove` and `setSettings` functions in the store with calls
 to the admin APIs (A1–A12 in the Protein Club backend flow document). The pages
 only use those functions, so they do not need to change.
+
+## Leader requests
+
+Community leaders manage their community in the separate **Community Leader
+Dashboard** (`proteinclub-leader`). Their public changes arrive in
+**Leader Requests**; approved changes go live on the website straight away.
+In the demo, the leader dashboard serves the shared Community API at
+`http://localhost:3200/api` (`VITE_COMMUNITY_API_URL`), so run it alongside this
+panel. See `proteinclub-leader/README.md`.
+

@@ -125,8 +125,8 @@ export default function Communities() {
       ) : (
         <Card>
           <div className="flex flex-wrap gap-3 p-4">
-            <SearchInput value={q} onChange={setQ} placeholder="Search communities" className="min-w-[220px] flex-1" />
-            <Select value={cat} onChange={setCat} options={["All", ...CATEGORIES]} className="w-44" />
+            <SearchInput value={q} onChange={setQ} placeholder="Search communities" className="w-full sm:w-auto sm:min-w-[220px] sm:flex-1" />
+            <Select value={cat} onChange={setCat} options={["All", ...CATEGORIES]} className="w-full sm:w-44" />
           </div>
           <DataTable columns={columns} rows={rows} empty="No communities match." />
         </Card>

@@ -26,13 +26,20 @@
 }
 
 html, body, #root { height: 100%; }
-body { @apply bg-theme-page font-sans text-theme-ink antialiased; }
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-theme-page font-sans text-theme-ink antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
 ::selection { background: #d2efea; color: #1f373a; }
 * { scrollbar-width: thin; scrollbar-color: #9cc5c0 transparent; }
+img, svg, video { max-width: 100%; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid rgb(var(--theme-primary) / 0.45); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
 
 @layer components {
-  .input { @apply w-full rounded-lg border border-theme-border bg-white px-3 py-2 text-sm text-theme-ink outline-none transition placeholder:text-theme-ink-muted/60 focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/15; }
+  /* 16px text on phones stops iOS Safari from zooming into inputs on focus */
+  .input { @apply min-h-[42px] w-full rounded-lg border border-theme-border bg-white px-3 py-2 text-base text-theme-ink outline-none transition placeholder:text-theme-ink-muted/60 focus:border-theme-primary focus:ring-2 focus:ring-theme-primary/15 disabled:cursor-not-allowed disabled:bg-gray-50 sm:min-h-[38px] sm:text-sm; }
   .label { @apply mb-1 block text-xs font-semibold text-theme-ink-muted; }
-  .th { @apply whitespace-nowrap px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-theme-ink-muted; }
-  .td { @apply px-4 py-3 align-middle text-sm; }
+  .th { @apply whitespace-nowrap px-3 py-2.5 text-left text-xs font-bold uppercase tracking-wide text-theme-ink-muted lg:px-4; }
+  .td { @apply px-3 py-3 align-middle text-sm lg:px-4; }
 }

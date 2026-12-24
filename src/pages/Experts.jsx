@@ -64,7 +64,7 @@ function Applications() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {data.leaderApplications.map((a) => (
-        <Card key={a.id} className="p-5">
+        <Card key={a.id} className="p-4 sm:p-5">
           <div className="flex items-start justify-between gap-2"><UserCell user={lookups.member[a.userId]} sub={`${lookups.member[a.userId]?.city} · applied ${timeAgo(a.createdAt)}`} /><StatusBadge status={a.status} /></div>
           <div className="mt-3 grid gap-2 text-sm">
             <div><span className="text-theme-ink-muted">Community: </span><b>{lookups.community[a.communityId]?.name}</b></div>
@@ -73,7 +73,7 @@ function Applications() {
             <p className="rounded-xl bg-theme-surface-alt p-3">{a.why}</p>
           </div>
           {a.status === "pending" && (
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <Button size="sm" icon={Check} onClick={() => decide(a, true)}>Approve as leader</Button>
               <Button size="sm" tone="danger-outline" icon={X} onClick={() => decide(a, false)}>Reject</Button>
             </div>

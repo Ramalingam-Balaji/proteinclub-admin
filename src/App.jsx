@@ -6,6 +6,7 @@ import { useAdmin } from "./store/AdminStore";
 
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Communities = lazy(() => import("./pages/Communities"));
+const LeaderRequests = lazy(() => import("./pages/LeaderRequests"));
 const Groups = lazy(() => import("./pages/Groups"));
 const Members = lazy(() => import("./pages/Members"));
 const Posts = lazy(() => import("./pages/Posts"));
@@ -31,6 +32,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="communities" element={<Communities />} />
+          <Route path="leader-requests" element={<LeaderRequests />} />
           <Route path="groups" element={<Groups />} />
           <Route path="members" element={<Members />} />
           <Route path="posts" element={<Posts />} />

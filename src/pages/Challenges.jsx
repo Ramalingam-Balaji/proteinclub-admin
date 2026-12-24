@@ -57,12 +57,12 @@ function DayEditor({ challenge, onClose }) {
   const save = () => { update("challenges", challenge.id, { days }); toast("Day content saved"); onClose(); };
   return (
     <Modal open onClose={onClose} size="xl" title={`Day content · ${challenge.title}`} sub="Each day has one video, 2–3 activities and an optional assignment." footer={<><Button tone="outline" onClick={onClose}>Cancel</Button><Button onClick={save}>Save all days</Button></>}>
-      <div className="grid gap-5 md:grid-cols-[220px_1fr]">
-        <div className="max-h-[56vh] space-y-1 overflow-y-auto pr-1">
+      <div className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-5">
+        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:mx-0 md:block md:max-h-[56vh] md:space-y-1 md:overflow-y-auto md:px-0 md:pb-0 md:pr-1 [&::-webkit-scrollbar]:hidden">
           {days.map((d, i) => (
-            <button key={d.dayNo} type="button" onClick={() => setSel(i)} className={cx("flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm", i === sel ? "bg-theme-primary text-white" : "hover:bg-theme-surface-alt")}>
-              <span className="w-12 shrink-0 font-extrabold">Day {d.dayNo}</span>
-              <span className="truncate">{d.title}</span>
+            <button key={d.dayNo} type="button" title={d.title} aria-current={i === sel ? "step" : undefined} onClick={(e) => { setSel(i); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" }); }} className={cx("flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-left text-sm md:w-full md:border-0", i === sel ? "border-theme-primary bg-theme-primary text-white" : "border-theme-border hover:bg-theme-surface-alt")}>
+              <span className="shrink-0 font-extrabold md:w-12">Day {d.dayNo}</span>
+              <span className="hidden truncate md:inline">{d.title}</span>
             </button>
           ))}
         </div>
@@ -142,7 +142,7 @@ function Submissions() {
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-3 p-4">
         <p className="text-sm text-theme-ink-muted">Assignment photos and videos sent by members. Rejecting reopens that day for the member; coins already paid stay.</p>
-        <Select value={status} onChange={setStatus} options={[["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]]} className="w-40" />
+        <Select value={status} onChange={setStatus} options={[["pending", "Pending"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]]} className="w-full sm:w-40" />
       </div>
       <DataTable columns={columns} rows={rows} empty="No submissions to review." />
       <ConfirmDialog open={Boolean(rejecting)} title="Reject submission?" tone="danger" confirmLabel="Reject" message="The member sees this reason and can submit again." onClose={() => setRejecting(null)}
