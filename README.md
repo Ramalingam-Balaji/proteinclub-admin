@@ -48,7 +48,12 @@ only use those functions, so they do not need to change.
 Community leaders manage their community in the separate **Community Leader
 Dashboard** (`proteinclub-leader`). Their public changes arrive in
 **Leader Requests**; approved changes go live on the website straight away.
-In the demo, the leader dashboard serves the shared Community API at
-`http://localhost:3200/api` (`VITE_COMMUNITY_API_URL`), so run it alongside this
-panel. See `proteinclub-leader/README.md`.
+**Demo mode (default):** with `VITE_COMMUNITY_API_URL` unset, the page runs on
+built-in sample requests (`src/api/mockCommunityApi.js`). Approve, ask for
+changes and reject all work, and decisions are kept in this browser.
+**Settings → General → Reset sample data** restores the original requests.
+
+**Live mode:** set `VITE_COMMUNITY_API_URL` (for example `http://localhost:3200/api`,
+served by the leader dashboard) to use the shared Community API instead.
+See `proteinclub-leader/README.md`.
 

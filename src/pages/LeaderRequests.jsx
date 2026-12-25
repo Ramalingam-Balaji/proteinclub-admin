@@ -7,7 +7,8 @@ import { ACTION_LABEL, CHANGED_EVENT, ChangeDiff, REQUEST_STATUS, RequestStatusB
 import { useTab } from "../utils/hooks";
 import { fmtDate, timeAgo } from "../utils/format";
 
-const WEBSITE_URL = (import.meta.env.VITE_WEBSITE_URL || "http://localhost:3000").replace(/\/$/, "");
+// Link to the community on the public website; hidden when no website URL is configured.
+const WEBSITE_URL = (import.meta.env.VITE_WEBSITE_URL || "").replace(/\/$/, "");
 
 function ReviewModal({ request, onClose, onDone }) {
   const { session, toast, log } = useAdmin();
@@ -55,7 +56,7 @@ function ReviewModal({ request, onClose, onDone }) {
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <RequestStatusBadge status={request.status} />
           <span className="text-theme-ink-muted">From <b className="text-theme-ink">{request.leader.name}</b> · sent {fmtDate(request.createdAt, true)}</span>
-          <a href={`${WEBSITE_URL}/protein-club/community/${request.communityId}`} target="_blank" rel="noreferrer" className="ml-auto text-sm font-bold text-theme-primary">Open community page ↗</a>
+          {WEBSITE_URL && <a href={`${WEBSITE_URL}/protein-club/community/${request.communityId}`} target="_blank" rel="noreferrer" className="ml-auto text-sm font-bold text-theme-primary">Open community page ↗</a>}
         </div>
         {request.note && <p className="rounded-xl bg-theme-surface px-3 py-2 text-sm"><b>Leader's note:</b> {request.note}</p>}
         {request.adminNote && <p className="rounded-xl bg-violet-50 px-3 py-2 text-sm text-violet-900"><b>Note to leader:</b> “{request.adminNote}”</p>}

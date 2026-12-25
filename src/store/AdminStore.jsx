@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { seed } from "../data/seed";
+import { resetMockRequests } from "../api/mockCommunityApi";
 
 // Mock admin store. Every change is kept in localStorage so the panel works
 // before the backend exists. Replace these functions with calls to the admin
@@ -76,6 +77,8 @@ export function AdminProvider({ children }) {
 
   const resetData = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
+    resetMockRequests();
+    window.dispatchEvent(new Event("leader-requests-changed"));
     setData(structuredClone(seed));
   }, []);
 
